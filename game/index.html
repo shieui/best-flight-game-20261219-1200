@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyharbor Courier — a sunset delivery flight game</title>
+<meta name="description" content="Fly the SKY-7 Parcel over a sunset archipelago: thread the delivery gates, mind your fuel, and land back at Skyharbor Field.">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #1c3450;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  #game-canvas { display: block; cursor: crosshair; }
+  #fallback {
+    position: fixed; inset: 0; display: none; place-items: center;
+    color: #fff6e3; text-align: center; padding: 2rem; line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<canvas id="game-canvas" aria-label="Skyharbor Courier flight game"></canvas>
+<div id="fallback">
+  <p>Skyharbor Courier needs JavaScript and a canvas to fly.<br>
+  Please open it in a desktop browser with JavaScript enabled.</p>
+</div>
+<script>
+  // If the module below cannot load, say so instead of showing a blank sky.
+  window.__skyharborBooted = false;
+  setTimeout(function () {
+    if (!window.__skyharborBooted) {
+      document.getElementById('fallback').style.display = 'grid';
+    }
+  }, 4000);
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
